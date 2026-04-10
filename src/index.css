@@ -1,0 +1,231 @@
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #e0e0e0;
+  background-color: #121212;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+}
+
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: row;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 380px;
+  background-color: #1e1e1e;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  overflow-y: auto;
+  border-right: 1px solid #333;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+  z-index: 1000;
+  flex-shrink: 0;
+}
+
+.sidebar h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #aaa;
+  line-height: 1.4;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column-reverse;
+  }
+  .sidebar {
+    width: 100%;
+    height: 45%;
+    border-right: none;
+    border-top: 1px solid #333;
+    padding: 1rem;
+    gap: 1rem;
+  }
+  .sidebar h2 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Map Container */
+.map-container {
+  flex-grow: 1;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #191a1a;
+}
+
+/* Button Grouping */
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: #3b82f6;
+  color: white;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+button:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button.active {
+  background: #f59e0b;
+  border-color: #d97706;
+}
+
+button.danger {
+  background: #ef4444;
+}
+
+button.danger:hover {
+  background: #dc2626;
+}
+
+/* Input Grouping */
+.input-group {
+  background: #2a2a2a;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #444;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.input-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.input-row svg {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+input {
+  background: #1a1a1a;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 0.5rem;
+  border-radius: 5px;
+  flex: 1;
+  font-size: 0.85rem;
+  width: 100%;
+  outline: none;
+}
+
+input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* Results Card */
+.result-card {
+  margin-top: auto;
+  background: #2563eb20;
+  border: 1px solid #3b82f650;
+  padding: 1.2rem;
+  border-radius: 12px;
+  color: #fff;
+}
+
+.result-card h3 {
+  margin: 0 0 0.8rem 0;
+  font-size: 1.1rem;
+  color: #60a5fa;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.result-data {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.result-label {
+  color: #94a3b8;
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.5rem;
+}
+
+/* Custom Marker Styling */
+.res-pt {
+  background: none;
+  border: none;
+}
