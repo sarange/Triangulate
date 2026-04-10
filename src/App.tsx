@@ -312,7 +312,7 @@ export default function App() {
              <Share2 size={18} />
           </button>
         </div>
-        <p className="hint"><Info size={14} inline /> Points are saved in your browser and URL for sharing. Markers are draggable.</p>
+        <p className="hint"><Info size={14} /> Points are saved in your browser and URL for sharing. Markers are draggable.</p>
         
         <div className="action-buttons">
           <button onClick={() => setDataPoints([...dataPoints, { id: Math.random().toString(36).substr(2, 9), type: 'line', p1: { lat: '0', lng: '0' }, p2: { lat: '0', lng: '0' } }])}>
